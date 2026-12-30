@@ -153,13 +153,8 @@ function FichadaPageContent() {
 
   return (
     <Box>
-      <Center as="h1" gap={2} mb={2} fontSize="xl" fontWeight="bold">
-        FICHADA
-        {tipoFichada && (
-          <Text as="span" fontSize="sm">
-            {tipoFichada}
-          </Text>
-        )}
+      <Center as="h1" mb={2} fontSize="lg" fontWeight="bold">
+        {tipoFichada ? `FICHADA ${tipoFichada}` : "FICHADA"}
       </Center>
 
       <Flex gap={2} direction="column" alignItems="left">
