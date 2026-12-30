@@ -19,8 +19,9 @@ function FichadaPageContent() {
   const empleado = useCustomInput("", "empleado", inputRefEmpleado, null, true);
 
   const searchParams = useSearchParams();
-  const action =
-    typeof window !== "undefined" ? searchParams.get("action") : null;
+  const action = searchParams.get("action");
+  const tipoFichada =
+    action === "ingreso" ? "ENTRADA" : action === "egreso" ? "SALIDA" : null;
 
   const handleSubmit = async (values) => {
     if (values.empleado === "") {
@@ -152,10 +153,13 @@ function FichadaPageContent() {
 
   return (
     <Box>
-      <Center>
-        <Text fontSize={"lg"} fontWeight="bold">
-          FICHADA
-        </Text>
+      <Center as="h1" gap={2} mb={2} fontSize="xl" fontWeight="bold">
+        FICHADA
+        {tipoFichada && (
+          <Text as="span" fontSize="sm">
+            {tipoFichada}
+          </Text>
+        )}
       </Center>
 
       <Flex gap={2} direction="column" alignItems="left">
